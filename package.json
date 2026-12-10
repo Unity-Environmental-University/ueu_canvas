@@ -42,7 +42,7 @@
     "temporal-polyfill": "^0.2.5"
   },
   "overrides": {
-    "minimatch": "^10.2.1",
-    "glob": "^10.5.0"
+    "minimatch": "^11.0.12",
+    "glob": "^15.0.3"
   }
 }
