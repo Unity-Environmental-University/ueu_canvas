@@ -2,7 +2,7 @@
 
 This is the source code for the [`@ueu/ueu-canvas`](https://www.npmjs.com/package/@ueu/ueu-canvas) npm package — a TypeScript library for interacting with the Canvas LMS API. It provides typed interfaces, data fetching utilities, and helpers for working with Canvas objects such as courses, enrollments, content items, terms, users, rubrics, and files.
 
-The package is built with Webpack and TypeScript and publishes its compiled output from the `dist/` directory.
+The package is built with TypeScript (`tsc`) and publishes its compiled output from the `dist/` directory.
 
 ## What's in here
 
