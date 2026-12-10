@@ -8,8 +8,8 @@ import {
     deFormDataify, deepObjectMerge, generatorMap, batchGen, renderAsyncGen
 } from '../canvasUtils'
 import {describe, expect} from "@jest/globals";
-import assert from "assert";
-import {AssertionError} from "node:assert";
+import assert from "@/shims/assert";
+import {AssertionError} from "@/shims/assert";
 
 
 const TEST_STRING = String.fromCharCode(...Array.from(range(32, 126)))

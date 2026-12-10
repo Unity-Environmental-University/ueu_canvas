@@ -18,9 +18,9 @@
   },
   "scripts": {
     "test": "jest",
-    "build": "webpack && tsc && tsc-alias",
+    "build": "webpack && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "build:webpack": "webpack",
-    "build:types": "tsc --emitDeclarationOnly && tsc-alias"
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly && tsc-alias -p tsconfig.build.json"
   },
   "keywords": [],
   "author": "",
@@ -29,7 +29,6 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",
     "@types/aria-query": "^5.0.4",
-    "@types/assert": "^1.5.11",
     "@types/jest": "^30.0.0",
     "@types/webpack": "^5.28.5",
     "copy-webpack-plugin": "^14.0.0",
@@ -48,7 +47,6 @@
     "webpack-cli": "^6.0.1"
   },
   "dependencies": {
-    "assert": "^2.1.0",
     "redux-persist": "^6.0.0",
     "temporal-polyfill": "^0.2.5"
   },

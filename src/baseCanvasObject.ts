@@ -1,5 +1,5 @@
 import {CanvasData} from "./canvasDataDefs";
-import assert from "assert";
+import assert from "@/shims/assert";
 import {formDataify, ICanvasCallConfig, renderAsyncGen} from "./canvasUtils";
 import {Course} from "./course/Course";
 import {getPagedData, getPagedDataGenerator} from "./fetch/getPagedDataGenerator";

@@ -1,4 +1,4 @@
-import assert from "assert";
+import assert from "@/shims/assert";
 import {range} from "@canvas/canvasUtils";
 import {Temporal} from "temporal-polyfill";
 

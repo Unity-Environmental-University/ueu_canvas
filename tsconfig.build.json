@@ -1,0 +1,13 @@
+{
+  // Used for the published declarations only. Tests stay out of the package; __mocks__ stay in because
+  // consumers import mockCourseData / mockModuleData / mocks from the package root.
+  "extends": "./tsconfig.json",
+  "include": ["src"],
+  "exclude": [
+    "src/**/__tests__",
+    "src/**/__testingUtils__",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/setupTests.ts"
+  ]
+}

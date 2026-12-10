@@ -25,7 +25,6 @@ const output = {
 }
 
 const externals = {
-    assert: 'commonjs assert',     // Node core module
     process: 'commonjs process',   // Node core module
     jest: 'commonjs jest',         // Testing library
     'jest-dom': 'commonjs jest-dom',
@@ -47,7 +46,7 @@ const tsRule = {
     test: /\.tsx?$/,
     use: [{
         loader: "ts-loader",
-        options: {compilerOptions: {noEmit: false},}
+        options: {configFile: path.resolve(__dirname, "tsconfig.build.json"), compilerOptions: {noEmit: false},}
     }],
     exclude: /node_modules|__test__/,
 };
@@ -80,14 +79,6 @@ const createPlugins = () => [
     //     test: /\.(ts|js|s?[ca]ss|mjs|tsx)/,
     //     filename: '[name][ext].map'
     // }),
-    new webpack.NormalModuleReplacementPlugin(/node:/, (resource) => {
-        const mod = resource.request.replace(/^node:/, "");
-        switch (mod) {
-            case "assert":
-                resource.request = "assert";
-                break;
-        }
-    }),
 ];
 
 

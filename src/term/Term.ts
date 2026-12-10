@@ -1,7 +1,7 @@
 import {BaseCanvasObject} from "@/baseCanvasObject";
 import {ICanvasCallConfig} from "@/canvasUtils";
 import {Account, RootAccountNotFoundError} from "@/Account";
-import assert from "assert";
+import assert from "@/shims/assert";
 import {CanvasData} from "@/canvasDataDefs";
 import {getPagedData} from "@/fetch/getPagedDataGenerator";
 import {fetchJson} from "@/fetch/fetchJson";

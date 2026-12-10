@@ -1,5 +1,5 @@
 import {formDataify} from "./canvasUtils";
-import assert from "assert";
+import assert from "@/shims/assert";
 
 export interface IFile {
     "id": number,

@@ -2,7 +2,7 @@ import {fetchJson} from "@/fetch/fetchJson";
 import {ICanvasCallConfig, renderAsyncGen} from "@/canvasUtils";
 import {getPagedDataGenerator} from "@/fetch/getPagedDataGenerator";
 import {mockAsyncGen} from "@/__mocks__/utils";
-import assert from "assert";
+import assert from "@/shims/assert";
 import {putContentConfig} from "@/content/BaseContentItem";
 import {ContentKind, contentUrlFuncs} from "@/content/ContentKind";
 
