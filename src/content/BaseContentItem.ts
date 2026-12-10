@@ -2,7 +2,7 @@ import {fetchJson} from "@canvas/fetch/fetchJson";
 import {IFile, uploadFile} from "@canvas/files";
 import {BaseCanvasObject} from "@canvas/baseCanvasObject";
 import {CanvasData} from "@canvas/canvasDataDefs";
-import assert from "assert";
+import assert from "@/shims/assert";
 import {deepObjectMerge, formDataify, ICanvasCallConfig} from "@canvas/canvasUtils";
 import {getPagedData} from "@canvas/fetch/getPagedDataGenerator";
 //import {getResizedBlob} from "@/image";

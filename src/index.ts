@@ -26,5 +26,6 @@ export * from './types';
 export * from './fetch';
 export * from './canvasUtils';
 export * from './instance';
+export {default as assert, AssertionError} from './shims/assert';
 
 export * as mocks from './__mocks__'

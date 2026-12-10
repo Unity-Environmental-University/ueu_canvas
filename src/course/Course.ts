@@ -37,7 +37,7 @@ import ApiWriteConfig from "@/fetch/apiGetConfig";
 import { IAssignmentGroup } from "@canvas/content/types";
 import { IBlueprintCourse } from "@canvas/course/IBlueprintCourse";
 import { cachedGetAssociatedCoursesFunc } from "@canvas/course/cachedGetAssociatedCoursesFunc";
-import assert from "assert";
+import assert from "@/shims/assert";
 
 const HOMETILE_WIDTH = 500;
 

@@ -1,5 +1,5 @@
 import {CONTENT_KINDS, getContentKindFromUrl} from "@/content/determineContent";
-import assert from "assert";
+import assert from "@/shims/assert";
 import {BaseContentItem} from "@/content/BaseContentItem";
 import { isCanvasUrl } from "@/instance";
 

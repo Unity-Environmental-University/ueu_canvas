@@ -4,7 +4,7 @@ import {
     getContentKindFromContent,
     getContentKindFromUrl
 } from "@/content/determineContent";
-import assert from "assert";
+import assert from "@/shims/assert";
 import {
     mockAssignmentData,
     mockDiscussionData,

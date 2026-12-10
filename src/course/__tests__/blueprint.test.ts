@@ -10,7 +10,7 @@ import fetchMock, {FetchMock} from "jest-fetch-mock";
 import {IAccountData, IModuleData} from "../../canvasDataDefs";
 import {mockTermData} from "../../__mocks__/mockTermData";
 import {mockAccountData} from "../../__mocks__/mockAccountData";
-import assert from "assert";
+import assert from "@/shims/assert";
 import mockModuleData, {mockModuleItemData} from "../__mocks__/mockModuleData";
 import {Course} from "../Course";
 import {GetCoursesFromAccountOptions} from "@/course/courseTypes";

@@ -1,7 +1,7 @@
 import {formDataify, ICanvasCallConfig, range} from "../../canvasUtils";
 import {createNewCourse, getCourseGenerator, getCourseName, setGradingStandardForCourse} from "../toolbox";
 import {mockCourseData} from "../__mocks__/mockCourseData";
-import assert from "assert";
+import assert from "@/shims/assert";
 import fetchMock from "jest-fetch-mock";
 import {Course} from "../Course";
 

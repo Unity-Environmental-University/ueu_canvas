@@ -1,7 +1,7 @@
 import {BaseContentItem} from "@/content/BaseContentItem";
 import {ICanvasCallConfig} from "@/canvasUtils";
 import {Temporal} from "temporal-polyfill";
-import assert from "assert";
+import assert from "@/shims/assert";
 import AssignmentKind from "@/content/assignments/AssignmentKind";
 import {IAssignmentData} from "@canvas/content/types";
 

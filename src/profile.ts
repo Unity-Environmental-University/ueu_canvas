@@ -1,4 +1,4 @@
-import assert from "assert";
+import assert from "@/shims/assert";
 import {IUserData} from "./canvasDataDefs";
 import {parentElement} from "./canvasUtils";
 
