@@ -59,11 +59,11 @@ export async function getStartDateAssignments(courseId: number) {
   return plainDateDue.add({ days: dayOfWeekOffset });
 }
 
-/** The year from a term name such as `DE5W11.16.26` (new style) or `DE-24-Jan` (old style). */
+/** The year from a term name such as `DE5W11.16.26` / `CE5W11.16.26` (new style) or `DE-24-Jan` (old style) (old style). */
 function yearFromTermName(termName: string) {
   const yearMatchNew = termName.match(/\.(\d{2})$/);
   if (yearMatchNew) return 2000 + parseInt(yearMatchNew[1]);
-  const yearMatchOld = termName.match(/DE-(\d{2})-/);
+  const yearMatchOld = termName.match(/(?:DE|CE)-(\d{2})-/);
   if (yearMatchOld) return 2000 + parseInt(yearMatchOld[1]);
   return undefined;
 }
@@ -195,12 +195,13 @@ export function getStartDateFromCalloutSyllabus(syllabusHtml: string, locale = D
 export function getUpdatedStyleTermName(
   termStart: Temporal.PlainDate,
   weekCount: string | number,
-  locale = DEFAULT_LOCALE
+  locale = DEFAULT_LOCALE,
+  prefix: "DE" | "CE" = "DE"
 ) {
   const month = termStart.toLocaleString(locale, { month: "2-digit" });
   const day = termStart.toLocaleString(locale, { day: "2-digit" });
   const year = termStart.toLocaleString(locale, { year: "2-digit" });
-  return `DE${weekCount}W${month}.${day}.${year}`;
+  return `${prefix}${weekCount}W${month}.${day}.${year}`;
 }
 
 export function getOldUgTermName(termStart: Temporal.PlainDate) {
@@ -214,11 +215,13 @@ export function getNewTermName(
   newTermStart: Temporal.PlainDate,
   isGrad: boolean | undefined = undefined
 ) {
-  const [termName, weekCount] = oldTermName.match(/DE(\d)W\.?\d\d\.\d\d\.\d\d/) || [];
-  if (termName) return getUpdatedStyleTermName(newTermStart, weekCount);
-  const termNameUg = oldTermName.match(/(DE(?:.HL|)-\d\d)-(\w+)\w{2}?/i);
+  const [termName, oldPrefix, weekCount] = oldTermName.match(/(DE|CE)(\d)W\.?\d\d\.\d\d\.\d\d/i) || [];
+  if (termName) return getUpdatedStyleTermName(newTermStart, weekCount, DEFAULT_LOCALE, oldPrefix.toUpperCase() as "DE" | "CE");
+  const termNameUg = oldTermName.match(/((DE|CE)(?:.HL|)-\d\d)-(\w+)\w{2}?/i);
   const newWeekCount = isGrad ? 8 : 5;
-  if (termNameUg) return getUpdatedStyleTermName(newTermStart, newWeekCount);
+  if (termNameUg) {
+    return getUpdatedStyleTermName(newTermStart, newWeekCount, DEFAULT_LOCALE, termNameUg[2].toUpperCase() as "DE" | "CE");
+  }
   throw new MalformedSyllabusError(`Can't Recognize Term Name ${oldTermName}`);
 }
 

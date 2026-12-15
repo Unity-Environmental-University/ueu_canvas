@@ -25,6 +25,7 @@ import { assignmentDataGen } from "@/content/assignments";
 import { mockAsyncGen } from "@/__mocks__/utils";
 const baseSyllabus = jest.requireActual("@canvas/course/__mocks__/syllabus.gallant.html");
 const gradSyllabus = jest.requireActual("@canvas/course/__mocks__/syllabus.grad.html");
+const ceSyllabus = jest.requireActual("@canvas/course/__mocks__/syllabus.ce.html");
 declare const global: {
   fetch: jest.Mock;
 };
@@ -47,6 +48,17 @@ describe("Syllabus date changes", () => {
     const day = now.toLocaleString("en-US", { day: "2-digit" });
     const year = now.toLocaleString("en-US", { year: "2-digit" });
     expect(newSyllabus.html).toContain(`DE5W${month}.${day}.${year}`);
+  });
+
+  test("Changing date works for CE courses and keeps the CE prefix", () => {
+    const now = Temporal.Now.plainDateISO();
+    const newSyllabus = updatedDateSyllabusHtml(ceSyllabus, now);
+    const month = now.toLocaleString("en-US", { month: "2-digit" });
+    const day = now.toLocaleString("en-US", { day: "2-digit" });
+    const year = now.toLocaleString("en-US", { year: "2-digit" });
+    expect(newSyllabus.html).toContain(`CE5W${month}.${day}.${year}`);
+    expect(newSyllabus.html).not.toContain("CE5W04.08.24");
+    expect(newSyllabus.changedText[0]).toContain(`CE5W04.08.24 -> Year/Term/Session: CE5W${month}.${day}.${year}`);
   });
 
   test("changing date does not double paragraph tags", () => {
@@ -177,6 +189,12 @@ describe("getNewTermName", () => {
   it("returns a new style undergrad term name from old style undergrad term name", () => {
     expect(getNewTermName("DE/HL-22-Dec", newTermStart)).toEqual("DE5W12.01.24");
   });
+  it("keeps the CE prefix for a new style CE term name", () => {
+    expect(getNewTermName("CE8W05.07.22", newTermStart)).toEqual("CE8W12.01.24");
+  });
+  it("keeps the CE prefix for an old style CE term name", () => {
+    expect(getNewTermName("CE-22-Dec", newTermStart)).toEqual("CE5W12.01.24");
+  });
 });
 
 describe("getOldUgTermName", () => {
@@ -233,6 +251,7 @@ describe("Term Name Year Extraction", () => {
     const testCases = [
       { syllabus: baseSyllabus, expectedYear: 2024 },
       { syllabus: gradSyllabus, expectedYear: 2024 },
+      { syllabus: ceSyllabus, expectedYear: 2024 },
     ];
 
     testCases.forEach(({ syllabus, expectedYear }) => {
@@ -249,6 +268,10 @@ describe("Term Name Year Extraction", () => {
       expect(startDate.year).toBe(2024);
       expect(startDate.month).toBeGreaterThan(0);
       expect(startDate.day).toBeGreaterThan(0);
+    });
+
+    it("gets the full start date from the CE syllabus", () => {
+      expect(getStartDateFromSyllabus(ceSyllabus)).toEqual(new Temporal.PlainDate(2024, 4, 8));
     });
 
     it("preserves the extracted year for grad syllabus", () => {
@@ -394,6 +417,7 @@ describe("getTermNameFromSyllabus", () => {
     const html = callout("<p><strong>Year/Term/Session:</strong><span> DE5W06.04.20</span></p>");
     expect(getTermNameFromSyllabus(html)).toBe("DE5W06.04.20");
     expect(getTermNameFromSyllabus(baseSyllabus)).toMatch(/^DE/);
+    expect(getTermNameFromSyllabus(ceSyllabus)).toBe("CE5W04.08.24");
   });
 
   it("falls back to the callout when the meta table's term is blank", () => {
