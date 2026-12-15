@@ -10,6 +10,9 @@ describe('dateFromTermName', () => {
     it('works for undergrad', () => {
         expect(dateFromTermName('DE5W07.12.24')).toEqual(date)
     })
+    it('works for CE', () => {
+        expect(dateFromTermName('CE5W07.12.24')).toEqual(date)
+    })
     it('works for grad', () => {
         expect(dateFromTermName('DE8W07.12.24')).toEqual(date);
     })
