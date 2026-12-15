@@ -22,6 +22,20 @@ The package is built with TypeScript (`tsc`) and publishes its compiled output f
 npm install @ueu/ueu-canvas
 ```
 
+## What you can import
+
+`package.json` has an `exports` map, so these are the only import paths that work:
+
+- `@ueu/ueu-canvas` is everything on the root. The root is a barrel, so importing one thing from it pulls the whole library into your bundle. In a small entry point (a background script, for example), import from a subpath instead.
+- `@ueu/ueu-canvas/assert` is the tiny `assert(value, message?)` helper (plus `AssertionError`). Use it instead of the npm `assert` package.
+- Subpaths for each part of the library: `/course`, `/content`, `/fetch`, `/term`, `/users`, `/enrollments`, and the files inside them (for example `/course/changeStartDate` or `/content/pages/PageKind`), plus the single-file modules `/Account`, `/baseCanvasObject`, `/canvasDataDefs`, `/canvasUtils`, `/date`, `/files`, `/instance`, `/NotImplementedException`, `/profile`, `/rubricTypes`, `/rubrics`, `/toolbox` and `/types`.
+- Mock data for tests lives in `__mocks__` folders and is reachable the same way (for example `/course/__mocks__/mockCourseData` and `/__mocks__`).
+- Not importable: `consts`, `fixes`, and anything else not listed above. They are internal.
+
+TypeScript needs `moduleResolution` of `bundler`, `node16` or `nodenext` to find the types for subpaths.
+
+Adding a file to a public folder makes it public. `npm run build` runs `scripts/checkExports.js`, which fails the build if an export points at a file that is missing and lists the compiled modules that are still private.
+
 ## Build
 
 ```bash

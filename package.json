@@ -11,15 +11,152 @@
   ],
   "types": "dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./Account": {
+      "types": "./dist/Account.d.ts",
+      "default": "./dist/Account.js"
+    },
+    "./NotImplementedException": {
+      "types": "./dist/NotImplementedException.d.ts",
+      "default": "./dist/NotImplementedException.js"
+    },
+    "./baseCanvasObject": {
+      "types": "./dist/baseCanvasObject.d.ts",
+      "default": "./dist/baseCanvasObject.js"
+    },
+    "./canvasDataDefs": {
+      "types": "./dist/canvasDataDefs.d.ts",
+      "default": "./dist/canvasDataDefs.js"
+    },
+    "./canvasUtils": {
+      "types": "./dist/canvasUtils.d.ts",
+      "default": "./dist/canvasUtils.js"
+    },
+    "./date": {
+      "types": "./dist/date.d.ts",
+      "default": "./dist/date.js"
+    },
+    "./files": {
+      "types": "./dist/files.d.ts",
+      "default": "./dist/files.js"
+    },
+    "./instance": {
+      "types": "./dist/instance.d.ts",
+      "default": "./dist/instance.js"
+    },
+    "./profile": {
+      "types": "./dist/profile.d.ts",
+      "default": "./dist/profile.js"
+    },
+    "./rubricTypes": {
+      "types": "./dist/rubricTypes.d.ts",
+      "default": "./dist/rubricTypes.js"
+    },
+    "./rubrics": {
+      "types": "./dist/rubrics.d.ts",
+      "default": "./dist/rubrics.js"
+    },
+    "./toolbox": {
+      "types": "./dist/toolbox.d.ts",
+      "default": "./dist/toolbox.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./assert": {
+      "types": "./dist/shims/assert.d.ts",
+      "default": "./dist/shims/assert.js"
+    },
+    "./__mocks__": {
+      "types": "./dist/__mocks__/index.d.ts",
+      "default": "./dist/__mocks__/index.js"
+    },
+    "./content": {
+      "types": "./dist/content/index.d.ts",
+      "default": "./dist/content/index.js"
+    },
+    "./content/assignments": {
+      "types": "./dist/content/assignments/index.d.ts",
+      "default": "./dist/content/assignments/index.js"
+    },
+    "./content/discussions": {
+      "types": "./dist/content/discussions/index.d.ts",
+      "default": "./dist/content/discussions/index.js"
+    },
+    "./content/pages": {
+      "types": "./dist/content/pages/index.d.ts",
+      "default": "./dist/content/pages/index.js"
+    },
+    "./content/quizzes": {
+      "types": "./dist/content/quizzes/index.d.ts",
+      "default": "./dist/content/quizzes/index.js"
+    },
+    "./course": {
+      "types": "./dist/course/index.d.ts",
+      "default": "./dist/course/index.js"
+    },
+    "./course/migration": {
+      "types": "./dist/course/migration/index.d.ts",
+      "default": "./dist/course/migration/index.js"
+    },
+    "./enrollments": {
+      "types": "./dist/enrollments/index.d.ts",
+      "default": "./dist/enrollments/index.js"
+    },
+    "./fetch": {
+      "types": "./dist/fetch/index.d.ts",
+      "default": "./dist/fetch/index.js"
+    },
+    "./term": {
+      "types": "./dist/term/index.d.ts",
+      "default": "./dist/term/index.js"
+    },
+    "./users": {
+      "types": "./dist/users/index.d.ts",
+      "default": "./dist/users/index.js"
+    },
+    "./__mocks__/*": {
+      "types": "./dist/__mocks__/*.d.ts",
+      "default": "./dist/__mocks__/*.js"
+    },
+    "./content/*": {
+      "types": "./dist/content/*.d.ts",
+      "default": "./dist/content/*.js"
+    },
+    "./course/*": {
+      "types": "./dist/course/*.d.ts",
+      "default": "./dist/course/*.js"
+    },
+    "./enrollments/*": {
+      "types": "./dist/enrollments/*.d.ts",
+      "default": "./dist/enrollments/*.js"
+    },
+    "./fetch/*": {
+      "types": "./dist/fetch/*.d.ts",
+      "default": "./dist/fetch/*.js"
+    },
+    "./term/*": {
+      "types": "./dist/term/*.d.ts",
+      "default": "./dist/term/*.js"
+    },
+    "./users/*": {
+      "types": "./dist/users/*.d.ts",
+      "default": "./dist/users/*.js"
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "test": "jest",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
-    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly && tsc-alias -p tsconfig.build.json"
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/checkExports.js",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly && tsc-alias -p tsconfig.build.json",
+    "check:exports": "node scripts/checkExports.js"
   },
   "keywords": [],
   "author": "",
