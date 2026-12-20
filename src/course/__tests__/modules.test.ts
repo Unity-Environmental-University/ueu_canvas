@@ -1,7 +1,7 @@
 import {Temporal} from "temporal-polyfill";
 import {fetchJson} from "@/fetch/fetchJson";
-import {changeModuleLockDate} from "@/course/modules";
-import {mockModuleData} from "@/course/__mocks__/mockModuleData";
+import {changeModuleLockDate, getModuleWeekNumber, getModulesByWeekNumber} from "@/course/modules";
+import {mockModuleData, mockModuleItemData} from "@/course/__mocks__/mockModuleData";
 
 jest.mock('@/fetch/fetchJson', () => ({
     fetchJson: jest.fn(),
@@ -33,5 +33,26 @@ describe('changeModuleLockDate', () => {
         (fetchJson as jest.Mock).mockRejectedValue(error);
 
         await expect(changeModuleLockDate(3, module, targetDate)).rejects.toBe(error);
+    });
+});
+
+describe('module week lookup', () => {
+    it('keeps each week even when an item mentions another week', async () => {
+        const first = {...mockModuleData, name: 'Week 1', items: [{...mockModuleItemData, title: 'Welcome'}]};
+        const second = {
+            ...mockModuleData, name: 'Module 2',
+            items: [{...mockModuleItemData, title: 'Review Week 1'}],
+        };
+
+        expect(await getModulesByWeekNumber([first, second])).toEqual({1: first, 2: second});
+    });
+
+    it('returns a number when falling back to an item title', () => {
+        expect(getModuleWeekNumber({name: 'Introduction', items: [{title: 'Week 1 Overview'}]})).toBe(1);
+    });
+
+    it('can index modules when Canvas does not include items', () => {
+        expect(getModuleWeekNumber({name: 'Week 12'})).toBe(12);
+        expect(getModuleWeekNumber({name: 'Resources'})).toBeNull();
     });
 });

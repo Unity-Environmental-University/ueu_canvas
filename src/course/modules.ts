@@ -81,20 +81,15 @@ export async function getModuleOverview(module: IModuleData, courseId: number) {
     return new Page(pageData, courseId);
 }
 
-export function getModuleWeekNumber(module: Record<string, any>) {
-    const regex = /(week|module) (\d+)/i;
-    const match = module.name.match(regex);
-    let weekNumber = !match ? null : Number(match[1]);
-    if (!weekNumber) {
-        for (const moduleItem of module.items) {
-            if (!moduleItem.hasOwnProperty('title')) {
-                continue;
-            }
-            const match = moduleItem.title.match(regex);
-            if (match) {
-                weekNumber = match[2];
-            }
-        }
+export function getModuleWeekNumber(module: Record<string, any>): number | null {
+    const regex = /(?:week|module) (\d+)/i;
+    const nameMatch = regex.exec(module.name);
+    if (nameMatch) return Number(nameMatch[1]);
+
+    let weekNumber = null;
+    for (const item of module.items ?? []) {
+        const match = regex.exec(item.title);
+        if (match) weekNumber = Number(match[1]);
     }
     return weekNumber;
 }
