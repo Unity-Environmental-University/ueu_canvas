@@ -120,6 +120,20 @@ describe("objects remember the origin they were created with", () => {
     expect(requestedUrls()).toHaveLength(3);
   });
 
+  it.each([true, false])("sends a settings PUT to the course origin for %s", async (enabled) => {
+    const course = new Course(courseData, CAREER_EDGE);
+    const settings = { allow_student_discussion_topics: enabled };
+    fetchMock.mockResolvedValue(fakeResponse(settings));
+
+    expect(await course.updateSettings(settings)).toMatchObject(settings);
+
+    expect(requestedUrls()).toEqual([`${CAREER_EDGE}/api/v1/courses/7/settings`]);
+    const init = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(init.method).toBe("PUT");
+    const body = init.body as FormData;
+    expect(body.get("allow_student_discussion_topics")).toBe(String(enabled));
+  });
+
   it("an explicit origin in a call's config wins over the object's", async () => {
     const course = new Course(courseData, CAREER_EDGE);
     await course.getPages({ origin: UNITY });

@@ -33,7 +33,7 @@ import { Page } from "@/content/pages/Page";
 import { Discussion } from "@/content/discussions/Discussion";
 import { Assignment } from "@/content/assignments/Assignment";
 import { IPageData } from "@/content/pages/types";
-import ApiWriteConfig from "@/fetch/apiGetConfig";
+import apiWriteConfig from "@/fetch/apiWriteConfig";
 import { IAssignmentGroup } from "@canvas/content/types";
 import { IBlueprintCourse } from "@canvas/course/IBlueprintCourse";
 import { cachedGetAssociatedCoursesFunc } from "@canvas/course/cachedGetAssociatedCoursesFunc";
@@ -558,7 +558,7 @@ export class Course
   }
 
   public async updateSettings(newSettings: Partial<ICourseSettings>, config?: ICanvasCallConfig) {
-    const configToUse = ApiWriteConfig(newSettings, this.withMyOrigin(config));
+    const configToUse = apiWriteConfig("PUT", newSettings, this.withMyOrigin(config));
     return (await fetchJson(`/api/v1/courses/${this.id}/settings`, configToUse)) as ICourseSettings;
   }
 }
